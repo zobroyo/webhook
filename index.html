@@ -1,70 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  
-  <title>Discord Webhook Spammer by Zobro 🔥</title>
-  <meta name="description" content="Free Discord webhook spammer made by Zobro. Send messages, upload images, spam fast.">
-  <meta name="keywords" content="discord, webhook spammer, spam bot, webhook sender, discord bot, zobro, discord webhook tool">
-  <meta name="robots" content="index, follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e8eaed" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+  <title>Webhook Sender by Zobro</title>
+  <meta name="description" content="Send messages to your own Discord webhook, with a custom name and avatar.">
   <meta name="author" content="Zobro">
-  <link rel="canonical" href="https://zobroyo.github.io/webhook-spammer" />
-
-  <!-- Open Graph (for Discord/Twitter previews) -->
-  <meta property="og:title" content="Discord Webhook Spammer by Zobro 🔥">
-  <meta property="og:description" content="Free tool to spam Discord webhooks. Upload files, set avatar, username & more.">
-  <meta property="og:url" content="https://zobroyo.github.io/webhook-spammer">
-  <meta property="og:image" content="https://zobroyo.github.io/webhook-spammer/zobro-preview.png">
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="stylesheet" href="stylesheet.css" type="text/css" />
+  <meta property="og:title" content="Webhook Sender by Zobro">
+  <meta property="og:description" content="Send messages to your own Discord webhook, with a custom name and avatar.">
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
 <body>
+  <main>
+    <header>
+      <h1>Webhook Sender</h1>
+      <p>Post to your own Discord webhook.</p>
+    </header>
 
-  <div id="header">
-    <h>discord webhook spammer</h>
-  </div>
+    <form id="form" novalidate>
+      <fieldset id="fields">
+        <label for="link">Webhook URL</label>
+        <input type="url" id="link" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://discord.com/api/webhooks/…">
+        <p class="hint">It stays in this tab. Keep it private: anyone who has it can post.</p>
 
-  <div id="container">
-    <div class="center-align">
-      
-      <p>Webhook Link (channel):</p>
-      <input type="text" id="link" placeholder="paste webhook url here" />
+        <label for="username">Name <span>optional</span></label>
+        <input type="text" id="username" maxlength="80" autocomplete="off" placeholder="zobro">
 
-      <p>Bot Username (optional):</p>
-      <input type="text" id="username" placeholder="zobro" />
+        <label for="avatarUrl">Avatar image URL <span>optional</span></label>
+        <input type="url" id="avatarUrl" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://…">
 
-      <p>Image URL (or upload below):</p>
-      <input type="text" id="avatarUrl" placeholder="paste image url" />
+        <div class="file">
+          <label for="imageUpload" class="filebutton">Or upload an image</label>
+          <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/gif,image/webp">
+          <span id="fileName"></span>
+          <button type="button" id="removeImage" hidden>Remove</button>
+        </div>
+        <p class="hint">An uploaded image is saved as the webhook&rsquo;s own avatar, so it stays after sending.</p>
 
-      <p>Or upload an image:</p>
-      <label class="custom-file-upload">
-        <input type="file" id="imageUpload" accept="image/*" />
-        upload image
-      </label>
+        <label for="content">Message</label>
+        <textarea id="content" rows="3" maxlength="2000" placeholder="Message content"></textarea>
 
-      <p>Content (message):</p>
-      <input type="text" id="content" placeholder="message content here" />
+        <label for="count">Number of messages</label>
+        <input type="number" id="count" inputmode="numeric" min="1" step="1" value="1">
+      </fieldset>
 
-      <p>Spam count:</p>
-      <input type="number" id="count" placeholder="how many times?" min="1" value="1" />
+      <div class="actions">
+        <button type="submit" id="btn">Send</button>
+        <button type="button" id="stop" disabled>Stop</button>
+      </div>
+    </form>
 
-      <br />
-      <button id="btn">Send Spam</button>
-
-      <center>
-        <p id="log"></p>
-      </center>
-
+    <div class="report">
+      <progress id="progress" value="0" max="1" hidden aria-label="Messages sent"></progress>
+      <p id="log" role="status"></p>
     </div>
-  </div>
 
-  <div id="footer">
-    MADE BY <a href="https://www.youtube.com/@GamingBrosByZobro" target="_blank">ZOBRO</a>
-  </div>
-
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <footer>Made by <a href="https://www.youtube.com/@GamingBrosByZobro" target="_blank" rel="noopener">Zobro</a></footer>
+  </main>
   <script src="main.js"></script>
 </body>
 </html>
